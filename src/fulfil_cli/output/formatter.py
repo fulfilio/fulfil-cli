@@ -7,7 +7,7 @@ import io
 import sys
 from typing import Any
 
-import orjson
+import meteorjson as orjson
 from rich.console import Console
 from rich.rule import Rule
 

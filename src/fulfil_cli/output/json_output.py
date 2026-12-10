@@ -1,11 +1,11 @@
-"""JSON and NDJSON output formatting using orjson."""
+"""JSON and NDJSON output formatting using meteorjson."""
 
 from __future__ import annotations
 
 import sys
 from typing import IO, Any
 
-import orjson
+import meteorjson as orjson
 
 
 def dumps(data: Any, *, pretty: bool = False) -> str:

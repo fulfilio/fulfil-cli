@@ -31,7 +31,9 @@ dependencies = [
     "httpx>=0.27.0",
     # Floor on the CA bundle httpx uses; raise it when certifi ships a security update.
     "certifi>=2026.10.19",
-    "orjson>=3.10.0",
+    # orjson has unpatched memory-safety vulnerabilities; meteorjson is the Trail of Bits
+    # fork with the fixes (same API, imported as `orjson` at call sites).
+    "meteorjson>=3.12,<4",
     "keyring>=25.0.0",
     "platformdirs>=4.0.0",
     "tomli-w>=1.0.0",
@@ -53,6 +55,10 @@ dev = [
     "ruff>=0.4.0",
     "pre-commit>=3.7.0",
 ]
+
+[tool.uv]
+# orjson has unpatched vulnerabilities; meteorjson replaces it. Keep transitive deps from installing it.
+exclude-dependencies = ["orjson"]
 
 [tool.uv.build-backend]
 module-name = "fulfil_cli"
