@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlencode, urlparse
 
 import httpx
-import orjson
+import meteorjson as orjson
 
 OAUTH_CLIENT_ID = "fulfil-cli"
 OAUTH_SCOPES = "openid profile email offline_access"
